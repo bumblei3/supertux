@@ -18,12 +18,10 @@
 name: WebAssembly
 on:
   workflow_dispatch:
+  # Fork: only on tags or manually, to keep pushes and pull requests fast.
   push:
-    branches:
-      - master
     tags:
       - '*'
-  pull_request: {}
 
 concurrency:
   group: wasm-${{ github.ref }}

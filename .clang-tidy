@@ -17,14 +17,16 @@ Checks: >
 # Only the checks that catch undefined behaviour / hard crashes are
 # promoted to errors, so clang-tidy reports (does not break the build) on
 # style/noise but fails CI on real UB like null/optional dereference.
+# Deliberately warnings only:
+#   bugprone-parent-virtual-call: many badguys skip their direct parent on
+#     purpose (e.g. BadGuy::active_update); "fixing" it changes gameplay.
+#   performance-unnecessary-value-param: micro-optimisation, not a bug.
 WarningsAsErrors: >
   bugprone-unchecked-optional-access,
   bugprone-nullptr-arithmetic,
   clang-analyzer-core.NullDereference,
   clang-analyzer-core.CallAndMessage,
   clang-analyzer-cplusplus.NewDelete,
-  bugprone-parent-virtual-call,
-  performance-avoid-endl,
-  performance-unnecessary-value-param
+  performance-avoid-endl
 HeaderFilterRegex: 'src/.*hpp'
 ...
