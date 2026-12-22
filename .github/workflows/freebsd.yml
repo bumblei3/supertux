@@ -19,12 +19,10 @@
 name: FreeBSD
 on:
   workflow_dispatch:
+  # Fork: only on tags or manually, to keep pushes and pull requests fast.
   push:
-    branches:
-      - master
     tags:
       - '*'
-  pull_request: {}
 
 concurrency:
   group: freebsd-${{ github.ref }}
